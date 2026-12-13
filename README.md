@@ -10,6 +10,12 @@ A responsive one-page portfolio built with semantic HTML, CSS Grid/Flexbox and v
 - Featured projects
 - Contact
 
+
+## Featured projects
+- **SkyCast Weather Dashboard** — https://anuraggupta0.github.io/weather-dashboard/
+- **Event Registration Form** — https://anuraggupta0.github.io/event-registration-form/
+- **MarketNest Product Catalogue** — Live demo: https://anuraggupta0.github.io/marketnest-product-catalogue/ | Source code: https://github.com/anuraggupta0/marketnest-product-catalogue
+
 ## Contact
 - Email: anuraggpt2006@gmail.com
 - GitHub: https://github.com/anuraggupta0
