@@ -17,6 +17,7 @@
         {% if current_user.role in ['admin', 'teacher'] %}
         <a href="{{ url_for('students') }}" class="{{ 'active' if request.endpoint in ['students','student_new','student_edit'] else '' }}">♙ <span>Students</span></a>
         <a href="{{ url_for('attendance') }}" class="{{ 'active' if request.endpoint == 'attendance' else '' }}">◷ <span>Attendance</span></a>
+        {% if current_user.role == 'admin' %}<a href="{{ url_for('users') }}" class="{{ 'active' if request.endpoint == 'users' else '' }}">♙ <span>Accounts</span></a>{% endif %}
         {% else %}
         <a href="{{ url_for('my_record') }}" class="{{ 'active' if request.endpoint == 'my_record' else '' }}">▤ <span>My Record</span></a>
         {% endif %}
