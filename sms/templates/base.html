@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Student Management System dashboard">
+  <title>{% block title %}CampusDesk SMS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if current_user.is_authenticated %}
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">C</span><span>CampusDesk<small>STUDENT MANAGEMENT</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">▦ <span>Dashboard</span></a>
+        {% if current_user.role in ['admin', 'teacher'] %}
+        <a href="{{ url_for('students') }}" class="{{ 'active' if request.endpoint in ['students','student_new','student_edit'] else '' }}">♙ <span>Students</span></a>
+        <a href="{{ url_for('attendance') }}" class="{{ 'active' if request.endpoint == 'attendance' else '' }}">◷ <span>Attendance</span></a>
+        {% else %}
+        <a href="{{ url_for('my_record') }}" class="{{ 'active' if request.endpoint == 'my_record' else '' }}">▤ <span>My Record</span></a>
+        {% endif %}
+      </nav>
+      <div class="sidebar-bottom"><div class="user-chip"><span class="avatar">{{ current_user.name[:1]|upper }}</span><span><strong>{{ current_user.name }}</strong><small>{{ current_user.role|title }}</small></span></div><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout" type="submit">↪ Sign out</button></form></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="muted">Workspace /</span> <strong>{% block page_name %}Overview{% endblock %}</strong></div><div class="top-user">{{ today.strftime('%d %b %Y') }} <span class="avatar small">{{ current_user.name[:1]|upper }}</span></div></header>
+      <section class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+    </main>
+  </div>
+  {% else %}{% block public_content %}{% endblock %}{% endif %}
+</body>
+</html>
