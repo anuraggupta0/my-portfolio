@@ -6,10 +6,12 @@ A responsive Flask application for managing student records and daily attendance
 - Secure sign-in with password hashing and session management
 - Role-based access for admin, teacher and student accounts
 - Admin: create, edit, search and delete student records
+- Admin: provision teacher accounts and student logins linked to student records
+- Single administrator bootstrap via deployment environment variables; public registration is disabled
 - Admin/teacher: mark attendance by date (Present, Absent, Late)
 - Student: view their own profile and recent attendance
 - CSRF protection on forms
-- SQLite for local development; PostgreSQL via `DATABASE_URL` in production
+- PostgreSQL in production via `DATABASE_URL` (SQLAlchemy uses the psycopg 3 driver); SQLite remains available only for local development
 
 ## Run locally
 Requires Python 3.10+.
@@ -48,7 +50,7 @@ Open http://127.0.0.1:5000. The initial admin account is created from environmen
 3. Set the service Root Directory to `sms`.
 4. Build command: `pip install -r requirements.txt`
 5. Start command: `gunicorn app:app`
-6. Add environment variables: `SECRET_KEY` (random long value), `DATABASE_URL` (PostgreSQL URL), `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+6. Add environment variables: `SECRET_KEY` (random long value), `DATABASE_URL` (PostgreSQL URL), `ADMIN_EMAIL`, `ADMIN_PASSWORD` (at least 10 characters), and optionally `ADMIN_NAME`.
 7. Deploy and verify `/health` returns JSON with status `ok`.
 
 ## Roles
@@ -56,4 +58,4 @@ Open http://127.0.0.1:5000. The initial admin account is created from environmen
 - **Teacher:** view student directory and take attendance.
 - **Student:** view their own linked student record and attendance.
 
-Student/teacher user provisioning is intentionally an admin-only follow-up feature; do not expose public registration.
+Only one administrator is bootstrapped from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. The admin creates teacher accounts and student logins from the Accounts page. Student accounts use the email address on the selected student record. Use unique passwords of at least 10 characters and share credentials securely. There is no public registration.
