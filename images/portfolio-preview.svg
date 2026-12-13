@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17172e"/><stop offset="1" stop-color="#12343c"/></linearGradient><linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b4a8ff"/><stop offset="1" stop-color="#67ddd2"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<circle cx="970" cy="150" r="260" fill="#8d7cff" opacity=".10"/><circle cx="180" cy="700" r="300" fill="#63d9d0" opacity=".08"/>
+<rect x="115" y="105" width="970" height="590" rx="28" fill="#0c111d" stroke="#59617d" stroke-width="3"/>
+<path d="M115 165h970" stroke="#303951" stroke-width="3"/>
+<circle cx="155" cy="135" r="10" fill="#e58b9a"/><circle cx="190" cy="135" r="10" fill="#e5c77d"/><circle cx="225" cy="135" r="10" fill="#76c9a8"/>
+<text x="1000" y="143" text-anchor="end" fill="#aab2c5" font-family="monospace" font-size="20">portfolio.html</text>
+<text x="190" y="260" fill="#67ddd2" font-family="monospace" font-size="25">HELLO, WORLD</text>
+<text x="185" y="355" fill="#f3f5fb" font-family="Arial,sans-serif" font-size="76" font-weight="700">Anurag Gupta</text>
+<text x="190" y="415" fill="url(#glow)" font-family="Arial,sans-serif" font-size="43" font-weight="600">Developer Portfolio</text>
+<text x="190" y="485" fill="#aab2c5" font-family="Arial,sans-serif" font-size="27">Building useful things for the web.</text>
+<rect x="190" y="545" width="220" height="62" rx="12" fill="#9b8cff"/><text x="300" y="585" text-anchor="middle" fill="#100e20" font-family="Arial,sans-serif" font-size="23" font-weight="700">Explore projects ↗</text>
+<g fill="#b6aaff" font-family="monospace" font-size="24"><text x="820" y="300">&lt;/&gt;</text><text x="900" y="380">{ }</text><text x="820" y="470">01</text></g>
+<path d="M790 250l180 0M790 515l180 0" stroke="#38435d" stroke-width="3"/>
+</svg>
