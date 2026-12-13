@@ -11,7 +11,7 @@ A responsive one-page portfolio built with semantic HTML, CSS Grid/Flexbox and v
 - Contact
 
 ## Contact
-- Email: anuraggpt1308@gmail.com
+- Email: anuraggpt2006@gmail.com
 - GitHub: https://github.com/anuraggupta0
 - LinkedIn: https://www.linkedin.com/in/anurag-gupta-45a786395
 
@@ -28,5 +28,5 @@ Open `index.html` in a browser. No build tools are required.
 - The page uses semantic HTML and one `h1`.
 - The layout includes a mobile breakpoint for narrow screens, including 360px widths.
 - Navigation links target page sections, and the mobile menu works with JavaScript.
-- No external images are used, so there are no missing image alt attributes.
+- Each project card includes an image with descriptive alt text and explicit width and height attributes.
 - Validate `index.html` at https://validator.w3.org/nu/ and test links at desktop and mobile widths before submission.
