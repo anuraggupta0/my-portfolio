@@ -15,8 +15,13 @@ if database_url.startswith("postgres://"):
     database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
 elif database_url.startswith("postgresql://"):
     database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
-if os.environ.get("RENDER") and not os.environ.get("DATABASE_URL"):
-    raise RuntimeError("DATABASE_URL must point to the production PostgreSQL database.")
+if os.environ.get("RENDER"):
+    if not os.environ.get("DATABASE_URL"):
+        raise RuntimeError("DATABASE_URL must point to the production PostgreSQL database.")
+    if not os.environ.get("SECRET_KEY") or os.environ.get("SECRET_KEY") == "dev-only-change-this-key":
+        raise RuntimeError("Set a unique SECRET_KEY in production.")
+    if not os.environ.get("ADMIN_EMAIL") or len(os.environ.get("ADMIN_PASSWORD", "")) < 12:
+        raise RuntimeError("Set ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters.")
 app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
@@ -175,6 +180,10 @@ def student_edit(student_id):
         student.course = request.form.get("course", "").strip()
         student.semester = request.form.get("semester", "").strip()
         student.phone = request.form.get("phone", "").strip()
+        linked_account = User.query.filter_by(student_id=student.id, role="student").first()
+        if linked_account:
+            linked_account.name = student.name
+            linked_account.email = student.email
         try:
             db.session.commit()
             flash("Student record updated.", "success")
