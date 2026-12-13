@@ -12,7 +12,11 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-this-key")
 database_url = os.environ.get("DATABASE_URL", "sqlite:///sms.db")
 if database_url.startswith("postgres://"):
-    database_url = database_url.replace("postgres://", "postgresql://", 1)
+    database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+if os.environ.get("RENDER") and not os.environ.get("DATABASE_URL"):
+    raise RuntimeError("DATABASE_URL must point to the production PostgreSQL database.")
 app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
@@ -193,6 +197,58 @@ def student_delete(student_id):
     return redirect(url_for("students"))
 
 
+@app.route("/users", methods=["GET", "POST"])
+@roles_required("admin")
+def users():
+    if request.method == "POST":
+        role = request.form.get("role", "").strip()
+        password = request.form.get("password", "")
+        if role not in ("teacher", "student"):
+            flash("Only teacher and student accounts can be created here.", "error")
+            return redirect(url_for("users"))
+        if len(password) < 10:
+            flash("Use a password with at least 10 characters.", "error")
+            return redirect(url_for("users"))
+
+        if role == "teacher":
+            name = request.form.get("name", "").strip()
+            email = request.form.get("email", "").strip().lower()
+            student_id = None
+            if not name or not email:
+                flash("Enter the teacher's name and email address.", "error")
+                return redirect(url_for("users"))
+        else:
+            student_id_value = request.form.get("student_id", "").strip()
+            student = db.session.get(Student, int(student_id_value)) if student_id_value.isdigit() else None
+            if not student:
+                flash("Select a valid student record.", "error")
+                return redirect(url_for("users"))
+            if User.query.filter_by(student_id=student.id).first():
+                flash("This student already has a login account.", "error")
+                return redirect(url_for("users"))
+            name, email, student_id = student.name, student.email, student.id
+
+        if User.query.filter_by(email=email).first():
+            flash("An account with this email already exists.", "error")
+            return redirect(url_for("users"))
+        account = User(name=name, email=email, role=role, student_id=student_id)
+        account.set_password(password)
+        db.session.add(account)
+        try:
+            db.session.commit()
+            flash(f"{role.title()} account created successfully.", "success")
+        except Exception:
+            db.session.rollback()
+            flash("Could not create account. Check the email and linked student.", "error")
+        return redirect(url_for("users"))
+
+    accounts = User.query.filter(User.role != "admin").order_by(User.role.asc(), User.name.asc()).all()
+    available_students = Student.query.order_by(Student.name.asc()).all()
+    linked_student_ids = {u.student_id for u in User.query.filter_by(role="student").all()}
+    available_students = [s for s in available_students if s.id not in linked_student_ids]
+    return render_template("users.html", accounts=accounts, available_students=available_students)
+
+
 @app.route("/attendance", methods=["GET", "POST"])
 @roles_required("admin", "teacher")
 def attendance():
@@ -246,7 +302,7 @@ def initialize_database():
         email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
         password = os.environ.get("ADMIN_PASSWORD", "")
         if email and password and not User.query.filter_by(email=email).first():
-            admin = User(name="System Administrator", email=email, role="admin")
+            admin = User(name=os.environ.get("ADMIN_NAME", "System Administrator"), email=email, role="admin")
             admin.set_password(password)
             db.session.add(admin)
             db.session.commit()
