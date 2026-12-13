@@ -1,6 +1,5 @@
-# Anurag Gupta — Developer Portfolio
-
-**Live website:** https://anuraggupta0.github.io/my-portfolio/
+# My Portfolio
+🌐 **Live Website:** https://anuraggupta0.github.io/my-portfolio/
 
 A responsive one-page portfolio built with semantic HTML, CSS Grid/Flexbox and vanilla JavaScript.
 
