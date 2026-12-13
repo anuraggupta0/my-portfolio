@@ -1,7 +1,0 @@
-{% extends "base.html" %}
-{% block title %}Sign in · CampusDesk{% endblock %}
-{% block public_content %}
-<div class="login-page"><div class="login-card"><a class="brand login-brand" href="#"><span class="brand-mark">C</span><span>CampusDesk<small>STUDENT MANAGEMENT</small></span></a><p class="eyebrow">WELCOME BACK</p><h1>Sign in to your workspace</h1><p class="muted">Use the account provided by your system administrator.</p>
-{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
-<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Email address<input type="email" name="email" placeholder="you@college.edu" required autocomplete="username"></label><label>Password<input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"></label><button class="btn primary full" type="submit">Sign in <span>→</span></button></form><p class="login-foot">Access is restricted to authorized users.</p></div></div>
-{% endblock %}
