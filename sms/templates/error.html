@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ code }} · CampusDesk{% endblock %}{% block page_name %}Error{% endblock %}{% block content %}<div class="empty-state error-state"><strong>{{ code }}</strong><h1>Something went wrong</h1><p>{{ message }}</p><a class="btn primary" href="{{ url_for('dashboard') }}">Back to dashboard</a></div>{% endblock %}
