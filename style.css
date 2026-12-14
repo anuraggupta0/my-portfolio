@@ -1,11 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root{color-scheme:dark;--bg:#090b12;--panel:#111522;--panel2:#151b2b;--text:#f3f5fb;--muted:#aab2c5;--line:#273047;--accent:#9b8cff;--accent2:#63d9d0;--max:1120px}
 *{box-sizing:border-box;min-width:0}html,body{width:100%;max-width:100%;overflow-x:clip}img,svg,video,canvas{max-width:100%}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:radial-gradient(ellipse at 80% 8%,rgba(105,91,205,.14),transparent 32rem),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.7}
+body{margin:0;background:radial-gradient(ellipse at 80% 8%,rgba(105,91,205,.14),transparent 32rem),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:4px}
+.skip-link{position:absolute;top:8px;left:8px;z-index:100;padding:10px 14px;background:#fff;color:#090b12;border-radius:6px;transform:translateY(-150%)}.skip-link:focus{transform:translateY(0)}
 .container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
 .site-header{position:sticky;top:0;z-index:10;background:rgba(9,11,18,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(39,48,71,.7)}
 .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between}
@@ -15,7 +14,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-of
 .nav-contact{padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--text)}
 .menu-toggle{display:none;background:none;border:0;padding:8px}
 .hero{min-height:620px;display:grid;align-items:center;gap:44px;padding-block:82px 90px}
-.hero-copy{max-width:650px;min-width:0}.eyebrow{font:500 .7rem 'DM Mono',monospace;letter-spacing:.12em;color:var(--accent2)}
+.hero-copy{max-width:650px;min-width:0}.eyebrow{font:500 .7rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;color:var(--accent2)}
 .status-dot{display:inline-block;width:7px;height:7px;background:var(--accent2);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--accent2)}
 h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:1.06;letter-spacing:-.07em;margin:22px 0}
 .gradient-text{background:linear-gradient(100deg,#b4a8ff,#67ddd2);-webkit-background-clip:text;background-clip:text;color:transparent}
