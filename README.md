@@ -93,14 +93,14 @@ Automated checks do not replace testing with real assistive technologies. The ke
 
 The portfolio maintains Lighthouse scores of 100 for Accessibility and SEO, and its Best Practices score increased from 96 to 100. Keyboard navigation passed, and WAVE detected zero errors and zero contrast errors. The main measurable improvement in the latest performance run was Total Blocking Time, which decreased from 740 ms to 410 ms, although the overall Performance score was 78 compared with the earlier 85. Render-blocking CSS, style/layout work, long main-thread tasks and hosting-level security headers remain areas for future work. Further improvements should be tested with repeat Lighthouse runs and a browser performance trace rather than assumed from code changes alone.
 
-### 6. Evidence to attach
+### 6. Audit evidence
 
-For the final internship submission, add the original Lighthouse reports and screenshots to this repository (for example, in an `audit-evidence/` folder) and link them here:
+The original score screenshots extracted from the Lighthouse reports are stored in the repository:
 
-- [ ] Before Lighthouse report / score screenshot
-- [ ] After Lighthouse report / score screenshot
-- [ ] WAVE results screenshot
-- [ ] Keyboard navigation screenshot (optional)
+- **Before audit:** [View baseline Lighthouse screenshot](audit-evidence/before-lighthouse-clean.png)
+- **After audit:** [View latest Lighthouse screenshot](audit-evidence/after-lighthouse-clean.png)
+- **WAVE results:** Not yet uploaded.
+- **Keyboard navigation:** Manually tested and passed; a screenshot is optional.
 
 **Repository:** https://github.com/anuraggupta0/my-portfolio  
 **Live portfolio:** https://anuraggupta0.github.io/my-portfolio/
