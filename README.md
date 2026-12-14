@@ -99,7 +99,7 @@ The original score screenshots extracted from the Lighthouse reports are stored 
 
 - **Before audit:** [View baseline Lighthouse screenshot](audit-evidence/before-lighthouse-clean.png)
 - **After audit:** [View latest Lighthouse screenshot](audit-evidence/after-lighthouse-clean.png)
-- **WAVE results:** Not yet uploaded.
+- **WAVE results:** [View WAVE accessibility screenshot](audit-evidence/wave-accessibility.png)
 - **Keyboard navigation:** Manually tested and passed; a screenshot is optional.
 
 **Repository:** https://github.com/anuraggupta0/my-portfolio  
